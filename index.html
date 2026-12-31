@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>It's 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#141a3a;touch-action:none;user-select:none;-webkit-user-select:none;font-family:'Hind Siliguri',sans-serif}
+canvas{display:block}
+#hint{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#fffd;color:#43264f;padding:8px 16px;border-radius:20px;white-space:nowrap;font-weight:700}
+#joy{position:fixed;left:24px;bottom:calc(30px + env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%;background:#ffffff40;border:2px solid #d9558a}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#d9558a}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#0007;z-index:5}
+.card{background:#fff;border-radius:18px;padding:22px;width:80%;max-height:80%;overflow:auto;text-align:center;font-size:19px;color:#2b1b33}
+button{font:700 17px 'Hind Siliguri',sans-serif;border:0;border-radius:24px;padding:10px 28px;background:#d9558a;color:#fff}
+#joy{display:none}#hint:empty{display:none}
+#talk{position:fixed;left:12px;right:12px;bottom:calc(20px + env(safe-area-inset-bottom));display:none;background:#fffe;border-radius:18px;padding:14px;text-align:center;font-weight:700;color:#43264f;z-index:4}#talk button{margin:8px 6px 0}#no{background:#777}
+</style>
+</head>
+<body>
+<div id="hint">Loading…</div>
+<div id="joy"><div id="knob"></div></div>
+<div class="modal" id="notice"><div class="card"><p>Please take a look at every wall of this room.</p><button id="ok">OK</button></div></div>
+<div id="talk"><div id="say"></div><button id="yes">Accept</button><button id="no">Reject</button><button id="go">OK</button></div>
+
+<script type="text/plain" id="note">প্রিয়তমা,
+
+কীভাবে শুরু করব, সত্যিই বুঝে উঠতে পারছি না। আরও একটি বছরের অবসান ঘটিয়ে আমরা নতুন এক বছরের দ্বারপ্রান্তে উপনীত হতে চলেছি। অথচ তোমার সঙ্গে আমার পথচলার সূচনা সেই ২০২৪ সাল থেকে। দেখতে দেখতে কত ঋতুর পরিবর্তন হলো, কত অভিমান জমল, কত অনুযোগের জন্ম হলো, কত হাসি-আনন্দের আড়ালে অগণিত দীর্ঘশ্বাস নীরবে বিলীন হয়ে গেল।
+
+২০২৬ সালটি আমাদের জীবনে নানাবিধ প্রতিকূলতা, দুর্ভাগ্য, দুঃখ-বেদনা ও অনাকাঙ্ক্ষিত পরিস্থিতির এক দীর্ঘ অধ্যায় হয়ে রইল। তবুও এই বছরটির পৃষ্ঠায় এমন কিছু অমূল্য মুহূর্তের স্মৃতিচিহ্ন অঙ্কিত রয়েছে, যেগুলো সময়ের প্রবাহেও মলিন হওয়ার নয়।
+
+তোমার কাছ থেকে পাওয়া কিছু কষ্ট আজও হৃদয়ের গভীরে তীর্যক শলাকার মতো প্রোথিত হয়ে আছে। আবার আমার আচরণেও হয়তো এমন অনেক ক্ষত সৃষ্টি হয়েছে, যার ভার তোমাকেও নীরবে বহন করতে হয়েছে। কিন্তু নতুন একটি বছরের সূচনালগ্নে দাঁড়িয়ে অতীতের সেই অনাকাঙ্ক্ষিত অধ্যায়গুলো পুনরায় স্মরণ করে নিজেদের হৃদয়কে ভারাক্রান্ত করতে চাই না।
+
+তোমার প্রতি আমার অভিযোগের পরিধি হয়তো এক বিশাল মহাসমুদ্রের বিস্তৃতিকেও অতিক্রম করবে; অন্যদিকে আমার প্রতি তোমার অভিযোগের ব্যাপ্তি যেন সমগ্র বিশ্বব্রহ্মাণ্ডের সীমানা ছাড়িয়ে অজানার কোনো প্রান্তে গিয়ে ঠেকবে। অথচ সেই অভিযোগের পাহাড় বুকে নিয়ে অনন্তকাল অতিবাহিত করাটা নিছকই নির্বুদ্ধিতা।
+
+আমি চাই, ২০২৭ সালটি আমাদের জীবনে এক নতুন অধ্যায়ের সূচনা করুক। যেখানে প্রতিদ্বন্দ্বিতা নয়, থাকবে পারস্পরিক অনুধাবন; অভিমান নয়, থাকবে সহমর্মিতা; অভিযোগ নয়, থাকবে একে অপরকে আগলে রাখার আন্তরিক প্রচেষ্টা।
+
+জীবন তো এমনিতেই ক্ষণস্থায়ী, অতএব একে পরস্পরের জন্য আরও সুন্দর, স্নিগ্ধ ও অর্থবহ করে তোলার প্রচেষ্টাই হোক আমাদের নিত্যদিনের অঙ্গীকার।
+
+আমি জানি না ভবিষ্যৎ আমাদের জন্য কতটুকু সুখ কিংবা কতখানি প্রতিকূলতা সঞ্চিত করে রেখেছে। তবে এটুকু প্রত্যাশা করি, ২০২৭ সাল থেকে জীবনের অন্তিম প্রহর পর্যন্ত আমরা যেন একে অপরের পাশে থেকে প্রতিটি অধ্যায়কে সুন্দরভাবে অতিবাহিত করতে পারি।
+
+নতুন বছরে আমার একটাই প্রত্যাশা—আমরা যেন কেবল একসঙ্গে বেঁচে না থাকি, বরং একে অপরের জীবনে বেঁচে থাকার অন্যতম সুন্দর কারণ হয়ে উঠি।
+
+তোমার প্রতি অসীম ভালোবাসা ও নববর্ষের শুভেচ্ছা জানাই, পাখি। ❤️‍🩹🕊️</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const T=THREE,$=id=>document.getElementById(id),V=(x,y,z)=>new T.Vector3(x,y,z);
+const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
+const S=new T.Scene();S.background=new T.Color('#141a3a');
+const cam=new T.PerspectiveCamera(70,1,.1,200);
+function size(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}size();onresize=size;
+S.add(new T.HemisphereLight('#ffffff','#b9a9c4',.55));
+const lamp=new T.PointLight('#fff1dc',.35,20);lamp.position.set(0,4.4,-6);S.add(lamp);
+
+const mat=(c,o={})=>new T.MeshPhongMaterial(Object.assign({color:c},o));
+function add(g,m,x=0,y=0,z=0,p=S){const o=new T.Mesh(g,typeof m==='string'?mat(m):m);o.position.set(x,y,z);p.add(o);return o}
+const box=(w,h,d,m,x,y,z,p)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,p);
+const ball=(r,m,x,y,z,p)=>add(new T.SphereGeometry(r,20,16),m,x,y,z,p);
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=8;return t}
+const plane=(w,h,t,x,y,z,ry=0)=>{const o=add(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:true}),x,y,z);o.rotation.y=ry;return o};
+
+// galaxy
+S.background=new T.Color('#06041a');
+const st=[];for(let i=0;i<2500;i++){const v=V(Math.random()-.5,Math.random()-.5,Math.random()-.5).setLength(70+Math.random()*60);st.push(v.x,v.y,v.z)}
+S.add(new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(st,3)),new T.PointsMaterial({color:'#fff',size:.4})));
+function glow(c,size,x,y,z){const sp=new T.Sprite(new T.SpriteMaterial({map:canvasTex(128,128,g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,c);r.addColorStop(1,'transparent');g.fillStyle=r;g.fillRect(0,0,128,128)}),depthWrite:false,blending:T.AdditiveBlending}));sp.position.set(x,y,z);sp.scale.set(size,size,1);S.add(sp)}
+for(let i=0;i<14;i++)glow(['#5b2a9e88','#1f5fa888','#a8327a77'][i%3],40,Math.cos(i)*65,Math.sin(i*2.3)*25,Math.sin(i)*65);
+function planet(r,base,spot,n,x,y,z){const t=canvasTex(512,256,g=>{g.fillStyle=base;g.fillRect(0,0,512,256);g.fillStyle=spot;for(let i=0;i<n;i++){g.beginPath();g.ellipse(Math.random()*512,30+Math.random()*196,4+Math.random()*28,3+Math.random()*16,Math.random()*3,0,7);g.fill()}});return add(new T.SphereGeometry(r,32,24),new T.MeshBasicMaterial({map:t}),x,y,z)}
+const earth=planet(3,'#1d6fc4','#3f9b57',70,-8,15,-20);glow('#4aa8ff99',9,-8,15,-20.5);
+planet(2,'#ffb52e','#ffd85a',120,10,18,-22);glow('#ffb020',13,10,18,-22);
+planet(1.1,'#d8d8de','#a4a4ae',45,3,11,-14);
+// floating platform, red carpet, velvet rope border
+box(3.8,.3,12.4,'#3a2458',0,-.27,6.1);box(11,.3,13,'#3a2458',0,-.27,-6);
+box(3.2,.1,12,mat('#b3101f',{emissive:'#3a0005'}),0,-.08,6);
+[-1.5,1.5].forEach(x=>box(.07,.02,12,'#e8c15a',x,-.02,6));
+const gold=mat('#e8c15a',{shininess:100,specular:'#fff'}),rope=mat('#8d0f24');
+function rail(a,b,n){for(let i=0;i<=n;i++){const p=a.clone().lerp(b,i/n);add(new T.CylinderGeometry(.045,.07,.9,10),gold,p.x,.42,p.z);ball(.085,gold,p.x,.9,p.z);if(i<n){const q=a.clone().lerp(b,(i+1)/n),m=p.clone().lerp(q,.5);add(new T.TubeGeometry(new T.QuadraticBezierCurve3(V(p.x,.82,p.z),V(m.x,.55,m.z),V(q.x,.82,q.z)),12,.035,8),rope)}}}
+rail(V(-1.65,0,.4),V(-1.65,0,12),6);rail(V(1.65,0,.4),V(1.65,0,12),6);rail(V(-1.65,0,12),V(1.65,0,12),2);
+
+// সাদা ঘর: x -5..5, z -12..0
+const white=mat('#f7f5f2',{emissive:'#4a4848'});
+box(10,.1,12,white,0,-.05,-6);box(10.4,.2,12.4,white,0,5.1,-6);
+box(.2,5,12,white,-5.1,2.5,-6);box(.2,5,12,white,5.1,2.5,-6);box(10.4,5,.2,white,0,2.5,-12.1);
+box(4,5,.2,white,-3.1,2.5,0);box(4,5,.2,white,3.1,2.5,0);box(2.2,2,.2,white,0,4,0);
+
+// কাঠের দরজা
+const wood=canvasTex(256,512,(g,w,h)=>{g.fillStyle='#8a5530';g.fillRect(0,0,w,h);for(let i=0;i<90;i++){g.strokeStyle=i%2?'#6e3f1f88':'#a86d4088';g.lineWidth=1+Math.random()*3;const x=Math.random()*w;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+15,h*.3,x-15,h*.7,x,h);g.stroke()}g.strokeStyle='#5b3217';g.lineWidth=10;g.strokeRect(35,40,186,190);g.strokeRect(35,280,186,190)});
+const doors=[-1,1].map(s=>{const p=new T.Group();p.position.set(s*1.1,0,.05);S.add(p);box(1.09,3,.1,new T.MeshPhongMaterial({map:wood}),-s*.55,1.5,0,p);ball(.06,'#e8c15a',-s*.98,1.45,.09,p);p.userData.s=s;return p});
+plane(3,.8,canvasTex(600,160,(g,w,h)=>{g.fillStyle='#d9558a';g.fillRect(0,0,w,h);g.strokeStyle='#ffd978';g.lineWidth=10;g.strokeRect(8,8,w-16,h-16);g.fillStyle='#fff';g.font='bold 90px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillText("It's 2027",w/2,h/2)}),0,3.6,.12);
+
+// বেলুন (৩টা করে), লাইট, ঝুলঝুলি
+const cols=['#e8467c','#ffc23d','#7b5cd6','#2fb8ac','#ff7a59'];let ci=0;
+const balloons=[];
+function bunch(x,y,z,s=1){const g=new T.Group();g.position.set(x,y,z);S.add(g);[[-.17,0],[.17,0],[0,.27]].forEach(([a,b],i)=>{const m=mat(cols[ci++%5],{shininess:120,specular:'#fff'});const o=ball(.19*s,m,a*s,b*s,i==2?.04:0,g);o.scale.y=1.25;box(.008,.5*s,.008,'#999',a*s,(b-.45)*s,0,g)});balloons.push(g);return g}
+const bulbs=[];
+function lights(a,b){for(let i=0;i<=26;i++){const p=a.clone().lerp(b,i/26);p.y-=Math.abs(Math.sin(i/26*Math.PI*4))*.18;bulbs.push(ball(.045,new T.MeshBasicMaterial({color:cols[i%5]}),p.x,p.y,p.z))}}
+const c=[V(-4.9,4.85,-11.9),V(4.9,4.85,-11.9),V(4.9,4.85,-.2),V(-4.9,4.85,-.2)];c.forEach((p,i)=>{lights(p,c[(i+1)%4]);bunch(p.x*.93,3.9,p.z<-6?p.z+.4:p.z-.4,1.2)});
+const tri=new T.Shape().moveTo(-.18,0).lineTo(.18,0).lineTo(0,-.38);
+[-9,-6,-3].forEach(z=>{for(let i=0;i<22;i++){const x=-4.8+i*.457,y=4.9-Math.sin(i/21*Math.PI)*.55;add(new T.ShapeGeometry(tri),mat(cols[i%5],{side:2,emissive:'#222'}),x,y,z)}});
+for(let i=0;i<50;i++){const L=.3+Math.random()*.7;box(.025,L,.008,mat(cols[i%5],{shininess:150}),Math.random()*9-4.5,5-L/2,-.8-Math.random()*10.4)}
+
+// ছবি: img1 - img8 (jpg / jpeg / png)
+function photo(n,x,y,z,ry){
+  const cv=document.createElement('canvas');cv.width=600;cv.height=800;const g=cv.getContext('2d');
+  g.fillStyle='#f3dbe6';g.fillRect(0,0,600,800);g.fillStyle='#8a3560';g.font='bold 110px sans-serif';g.textAlign='center';g.fillText('img'+n,300,430);
+  const ex=['jpg','jpeg','png','JPG','JPEG','PNG'];let k=0;
+  const f=new T.Group();f.position.set(x,y,z);f.rotation.y=ry;S.add(f);
+  const rim=box(1,1,.06,'#c99a45',0,0,0,f),pm=new T.MeshBasicMaterial({map:new T.CanvasTexture(cv)}),pic=add(new T.PlaneGeometry(1,1),pm,0,0,.04,f);
+  const tie=[-1,1].map(()=>bunch(0,0,0,.65));
+  const fit=(w,h)=>{rim.scale.set(w+.14,h+.14,1);pic.scale.set(w,h,1);tie.forEach((b,i)=>b.position.copy(V((i*2-1)*(w/2+.08),h/2+.08,.22).applyAxisAngle(V(0,1,0),ry).add(f.position)))};
+  fit(1.7,2.27);
+  const im=new Image();im.onload=()=>{const q=Math.min(1,1024/Math.max(im.width,im.height));cv.width=im.width*q;cv.height=im.height*q;g.drawImage(im,0,0,cv.width,cv.height);pm.map=new T.CanvasTexture(cv);pm.needsUpdate=true;const m=Math.min(2.7/im.width,2.6/im.height);fit(im.width*m,im.height*m)};
+  im.onerror=()=>{if(++k<ex.length)im.src='img'+n+'.'+ex[k]};im.src='img'+n+'.jpg';
+}
+[-9.6,-6,-2.4].forEach((z,i)=>{photo(i+1,-4.96,2.1,z,Math.PI/2);photo(i+4,4.96,2.1,z,-Math.PI/2)});
+photo(7,-3.1,2.1,-.14,Math.PI);photo(8,3.1,2.1,-.14,Math.PI);
+
+// chandelier, rug, gift boxes
+add(new T.CircleGeometry(2.6,48),mat('#f3c3d3'),0,.01,-6).rotation.x=-Math.PI/2;
+add(new T.RingGeometry(2.35,2.5,48),mat('#c99a45'),0,.02,-6).rotation.x=-Math.PI/2;
+add(new T.TorusGeometry(.8,.04,8,40),gold,0,4.25,-6).rotation.x=Math.PI/2;box(.03,.8,.03,gold,0,4.65,-6);
+for(let i=0;i<10;i++){const a=i*.628;bulbs.push(ball(.08,new T.MeshBasicMaterial({color:'#ffe9a8'}),Math.cos(a)*.8,4.15,-6+Math.sin(a)*.8))}
+[[-4.3,-11.3],[4.3,-11.3],[-4.4,-.8],[4.4,-.8]].forEach(([x,z],i)=>{[[.6,0,0],[.38,.05,.6]].forEach(([w,o,y],j)=>{const cl=cols[(i+j*2)%5];box(w,w,w,cl,x+o,y+w/2,z);box(w+.02,w+.02,.08,gold,x+o,y+w/2,z);box(.08,w+.02,w+.02,gold,x+o,y+w/2,z)})});
+
+// সামনের দেয়ালে হাতে লেখা চিঠি
+const note=$('note').textContent;
+const noteTex=canvasTex(2400,1200,()=>{});
+function drawNote(){
+  const cv=noteTex.image,g=cv.getContext('2d');let fs=54,lines;
+  do{fs--;g.font=fs+'px Galada, cursive';lines=[];note.split('\n').forEach(p=>{let l='';p.split(' ').forEach(w=>{const n=l?l+' '+w:w;if(g.measureText(n).width>1080&&l){lines.push(l);l=w}else l=n});lines.push(l)})}while(lines.length>2*Math.floor(1140/(fs*1.45))&&fs>20);
+  g.clearRect(0,0,2400,1200);g.fillStyle='#2a2466';lines.forEach((l,i)=>{const n=Math.floor(1140/(fs*1.45));g.fillText(l,100+Math.floor(i/n)*1150,20+fs+(i%n)*fs*1.45)});noteTex.needsUpdate=true;
+}
+drawNote();document.fonts.load('40px Galada',note).then(drawNote,()=>{});
+plane(9.4,4.7,noteTex,0,2.45,-11.98);
+
+// মেয়ে চরিত্র: লম্বা চুল, লম্বা ড্রেস
+const girl=new T.Group();girl.position.set(0,0,9);girl.rotation.y=Math.PI;S.add(girl);
+const skin='#d9a07c',hair=mat('#1d100c',{shininess:60,specular:'#553322'}),dress=mat('#b8245f',{shininess:30,side:2});
+const lathe=pts=>new T.LatheGeometry(pts.map(p=>new T.Vector2(...p)),32);
+add(lathe([[.4,.22],[.34,.45],[.24,.75],[.15,1.02],[.13,1.1],[.19,1.28],[.18,1.38],[.07,1.45]]),dress,0,0,0,girl).scale.z=.75;
+add(lathe([[.405,.22],[.39,.29]]),'#f2c45c',0,0,0,girl).scale.z=.76;
+add(new T.CylinderGeometry(.05,.055,.14,12),skin,0,1.49,0,girl);
+ball(.15,skin,0,1.65,0,girl).scale.set(.9,1.1,.95);
+[-1,1].forEach(s=>{ball(.018,'#22130f',s*.05,1.67,.138,girl);box(.055,.01,.01,'#2a160f',s*.05,1.71,.137,girl)});
+box(.055,.015,.01,'#b0475a',0,1.585,.138,girl);
+add(new T.SphereGeometry(.168,28,18,0,Math.PI*2,0,Math.PI*.36),hair,0,1.67,-.008,girl).rotation.x=-.25;
+add(new T.SphereGeometry(.17,28,18,Math.PI,Math.PI,0,Math.PI*.8),hair,0,1.66,-.012,girl);
+const back=add(lathe([[.02,.85],[.19,1.02],[.22,1.3],[.16,1.55],[.14,1.68]]),hair,0,0,-.11,girl);back.scale.z=.4;
+const limb=(x,y,len,r,m,end)=>{const p=new T.Group();p.position.set(x,y,0);girl.add(p);add(new T.CylinderGeometry(r,r*.75,len,12),m,0,-len/2,0,p);end(p,len);return p};
+const arms=[-1,1].map(s=>{const a=limb(s*.21,1.34,.55,.045,skin,(p,l)=>ball(.042,skin,0,-l,0,p));ball(.065,dress,0,-.01,0,a);a.rotation.z=s*.17;return a});
+const legs=[-1,1].map(s=>limb(s*.1,.6,.55,.05,skin,(p,l)=>box(.1,.06,.2,'#7a1740',0,-l,.04,p)));
+
+// boy
+const boy=new T.Group();boy.position.set(0,0,-2);S.add(boy);
+const suit=mat('#1f2a4a'),hip=new T.Group();boy.add(hip);
+add(new T.CylinderGeometry(.21,.15,.65,20),suit,0,1.14,0,hip).scale.z=.65;
+box(.09,.4,.02,'#fff',0,1.26,.13,hip);box(.035,.3,.02,'#b3101f',0,1.25,.145,hip);
+add(new T.CylinderGeometry(.06,.065,.14,12),skin,0,1.52,0,hip);
+ball(.155,skin,0,1.69,0,hip).scale.set(.95,1.1,.95);
+add(new T.SphereGeometry(.172,24,16,0,Math.PI*2,0,Math.PI*.4),hair,0,1.71,-.01,hip).rotation.x=-.35;
+[-1,1].forEach(q=>{ball(.018,'#22130f',q*.055,1.71,.143,hip);box(.06,.012,.01,hair,q*.055,1.75,.143,hip)});
+box(.06,.013,.01,'#8d4a45',0,1.62,.145,hip);
+const bone=(par,x,y,r,len,m)=>{const g=new T.Group();g.position.set(x,y,0);par.add(g);add(new T.CylinderGeometry(r,r*.8,len,12),m,0,-len/2,0,g);return g};
+const bArms=[-1,1].map(q=>{const a=bone(hip,q*.25,1.42,.06,.62,suit);ball(.048,skin,0,-.65,0,a);return a});
+const bLegs=[-1,1].map(q=>{const th=bone(hip,q*.1,.84,.08,.42,suit),sh=bone(th,0,-.42,.065,.4,suit);box(.11,.07,.23,'#111',0,-.41,.05,sh);return[th,sh]});
+const rose=new T.Group();box(.015,.4,.015,'#2e7d32',0,.1,0,rose);ball(.075,'#d5001f',0,.33,0,rose);add(new T.TorusGeometry(.055,.025,8,16),'#a80018',0,.35,0,rose).rotation.x=1.57;box(.11,.015,.05,'#2e7d32',.05,.1,0,rose);
+bArms[1].add(rose);rose.position.y=-.65;
+
+// story: out > kneel > ask > join > ready > play
+let step=0,stage='out',head=Math.PI,gap=0;
+const P=V(0,0,9);
+function talk(text,btns){$('say').textContent=text;['yes','no','go'].forEach(id=>$(id).style.display=btns.includes(id)?'inline-block':'none');$('talk').style.display=btns.length?'block':'none'}
+$('yes').onclick=()=>{stage='join';talk('',[]);arms[1].add(rose);rose.position.set(0,-.55,0);rose.rotation.x=1.2};
+$('no').onclick=()=>talk('Please? This rose is only for you 🥺',['yes']);
+$('go').onclick=()=>{stage='play';talk('',[]);yaw=0;pitch=-.12;$('joy').style.display='block';$('hint').textContent='Walk forward ⬆️'};
+
+// নিয়ন্ত্রণ
+let yaw=0,pitch=-.08,jx=0,jy=0,jid=null,lid=null,lx=0,ly=0,open=0,seen=false,paused=false,walk=0;
+const joy=$('joy'),knob=$('knob');
+function stick(e){const r=joy.getBoundingClientRect();let x=(e.clientX-r.left-60)/45,y=(e.clientY-r.top-60)/45;const l=Math.max(1,Math.hypot(x,y));jx=x/l;jy=y/l;knob.style.transform=`translate(${jx*35}px,${jy*35}px)`}
+function stop(){jid=null;jx=jy=0;knob.style.transform=''}
+joy.onpointerdown=e=>{jid=e.pointerId;joy.setPointerCapture(jid);stick(e)};
+joy.onpointermove=e=>{if(e.pointerId===jid)stick(e)};joy.onpointerup=joy.onpointercancel=stop;
+const el=R.domElement;
+el.onpointerdown=e=>{lid=e.pointerId;lx=e.clientX;ly=e.clientY;el.setPointerCapture(lid)};
+el.onpointermove=e=>{if(e.pointerId!==lid)return;yaw-=(e.clientX-lx)*.007;pitch=Math.max(-.6,Math.min(.6,pitch-(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY};
+el.onpointerup=el.onpointercancel=()=>lid=null;
+$('ok').onclick=()=>{$('notice').style.display='none';paused=false;$('hint').textContent='Look around at the walls ✨'};
+$('hint').textContent='';
+const clock=new T.Clock();
+(function loop(){
+  requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,p=P;
+  let moving=false;
+  if(stage==='play'&&!paused&&Math.hypot(jx,jy)>.1){
+    const dx=(jx*Math.cos(yaw)+jy*Math.sin(yaw))*2.6*dt,dz=(-jx*Math.sin(yaw)+jy*Math.cos(yaw))*2.6*dt;
+    let x=p.x+dx,z=p.z+dz;
+    const wasIn=p.z<0;
+    if(Math.abs(p.z)<.5&&Math.abs(p.x)<.8&&open>.8){x=Math.max(-.35,Math.min(.35,x))}
+    else if(wasIn){x=Math.max(-4.2,Math.min(4.2,x));z=Math.max(-11.2,z);if(z>-.45&&!(Math.abs(x)<.8&&open>.8))z=-.45}
+    else{x=Math.max(-.85,Math.min(.85,x));z=Math.min(11.2,z);if(z<.45&&!(Math.abs(x)<.8&&open>.8))z=.45}
+    p.x=x;p.z=z;head=Math.atan2(dx,dz);moving=true;
+  }
+  walk=moving?walk+dt*8:0;const sw=Math.sin(walk)*(moving?.45:0);
+  legs[0].rotation.x=sw;legs[1].rotation.x=-sw;arms[0].rotation.x=-sw*.7;arms[1].rotation.x=sw*.7;
+  let bsw=sw,kneel=0;
+  if(stage==='out'){if(open>.85||boy.position.z>-1.9){boy.position.z+=1.8*dt;step+=dt*7;bsw=Math.sin(step)*.55;if(boy.position.z>=7.7){boy.position.z=7.7;stage='kneel'}}}
+  else if(stage==='kneel'||stage==='ask'){kneel=1;bsw=0;if(stage==='kneel'){stage='ask';talk('This rose is for you 🌹',['yes','no'])}}
+  else if(stage==='join'){const goal=V(.36,0,9),d=goal.clone().sub(boy.position),n=d.length();if(n>.05){boy.position.add(d.setLength(Math.min(n,dt*1.2)));boy.rotation.y=Math.atan2(d.x,d.z);step+=dt*7;bsw=Math.sin(step)*.55}else bsw=0;gap=Math.min(.36,gap+dt*.4);girl.position.x=-gap;if(n<=.05&&gap>=.36){stage='ready';boy.rotation.y=Math.PI;talk("Come, let's go ahead together?",['go'])}}
+  const together=stage==='ready'||stage==='play';
+  if(together){const rx=Math.cos(head)*.36,rz=-Math.sin(head)*.36;girl.position.set(P.x+rx,0,P.z+rz);boy.position.set(P.x-rx,0,P.z-rz);girl.rotation.y=boy.rotation.y=head;arms[0].rotation.set(0,0,-.28)}
+  hip.position.y=kneel?-.42:0;
+  bLegs[0][0].rotation.x=kneel?-1.57:bsw;bLegs[0][1].rotation.x=kneel?1.57:0;
+  bLegs[1][0].rotation.x=kneel?0:-bsw;bLegs[1][1].rotation.x=kneel?1.57:0;
+  bArms[0].rotation.set(together?0:-bsw*.6,0,together?0:-.12);
+  bArms[1].rotation.set(kneel?-1.35:together?0:-.25,0,together?.28:.1);
+  rose.visible=true;if(rose.parent===bArms[1])rose.rotation.x=-bArms[1].rotation.x;
+  earth.rotation.y+=dt*.1;
+  const near=stage==='out'?boy.position.z<2:stage==='play'&&Math.hypot(p.x,p.z)<3.5;open+=((near?1:0)-open)*dt*1.6;
+  doors.forEach(d=>d.rotation.y=d.userData.s*open*1.7);
+  if(!seen&&p.z<-1.5){seen=true;paused=true;stop();$('notice').style.display='flex';$('hint').textContent=''}
+  $('hint').style.display=$('hint').textContent?'block':'none';
+  const inside=p.z<0,d=inside?2.3:3.8;
+  const cp=V(p.x+Math.sin(yaw)*d,inside?2.95:2.5,p.z+Math.cos(yaw)*d);
+  if(inside){cp.x=Math.max(-4.6,Math.min(4.6,cp.x));cp.z=Math.max(-11.6,Math.min(-.4,cp.z))}
+  if(stage!=='play'){cam.position.set(3.6,2.6,13.2);cam.lookAt(0,1,7.5)}else{cam.position.lerp(cp,Math.min(1,dt*10));
+  girl.visible=boy.visible=Math.hypot(cam.position.x-p.x,cam.position.z-p.z)>1;
+  cam.rotation.set(pitch,yaw,0,'YXZ')}
+  balloons.forEach((b,i)=>b.rotation.z=Math.sin(t*1.3+i)*.07);
+  bulbs.forEach((b,i)=>b.scale.setScalar(1+.35*Math.sin(t*4+i*1.7)));
+  R.render(S,cam);
+})();
+</script>
+</body>
+</html>
